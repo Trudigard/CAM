@@ -998,8 +998,10 @@ contains
   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
   ! Reset all tendencies to zero
   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-  subroutine aero_tend_reset(self)
+  subroutine aero_tend_reset(self, aero_props, ncol, nlev)
      class(aerosol_tend), intent(inout) :: self
+     class(aerosol_properties), intent(in) :: aero_props
+     integer, intent(in) :: ncol, nlev
      ! Default implementation has no internal tendency quantities
   end subroutine aero_tend_reset
 
