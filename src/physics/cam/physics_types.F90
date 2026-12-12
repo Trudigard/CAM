@@ -204,7 +204,7 @@ contains
 
   end subroutine physics_type_alloc
 !===============================================================================
-  subroutine physics_update(state, ptend, dt, tend)
+  subroutine physics_update(state, ptend, dt, tend, aero_state_obj, aero_tend_obj)
 !-----------------------------------------------------------------------
 ! Update the state and or tendency structure with the parameterization tendencies
 !-----------------------------------------------------------------------
@@ -213,6 +213,7 @@ contains
     use cam_thermo,      only: cam_thermo_dry_air_update ! Routine which updates physconst variables (WACCM-X)
     use air_composition, only: dry_air_species_num, thermodynamic_active_species_num, thermodynamic_active_species_idx
     use qneg_module   ,  only: qneg3
+    use aerosol_state_mod, only: aerosol_state, aerosol_tend
 
 !------------------------------Arguments--------------------------------
     type(physics_ptend), intent(inout)  :: ptend   ! Parameterization tendencies
@@ -223,7 +224,11 @@ contains
 
     type(physics_tend ), intent(inout), optional  :: tend  ! Physics tendencies over timestep
     ! tend is usually only needed by calls from physpkg.
-!
+
+    ! Optional state and tendency for Aerosol
+    type(aerosol_state), intent(inout), optional  :: aero_state_obj
+    type(aerosol_tend),  intent(inout), optional  :: aero_tend_obj
+
 !---------------------------Local storage-------------------------------
     integer :: k,m                                 ! column,level,constituent indices
     integer :: ixcldice, ixcldliq                  ! indices for CLDICE and CLDLIQ
@@ -254,6 +259,14 @@ contains
     ! The column radiation model does not update the state
     if(single_column.and.scm_crm_mode) return
 
+
+    !-----------------------------------------------------------------------
+    ! Update with aerosol tendency if present
+    if(present(aero_tend_obj)) then
+       ! update state%q with tracer tendencies
+       ! update aerosol internal state
+       call aero_state_obj%update_state(aero_tend_obj, dt)
+    end if
 
     !-----------------------------------------------------------------------
     ! If no fields are set, then return
