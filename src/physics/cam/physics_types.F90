@@ -226,8 +226,8 @@ contains
     ! tend is usually only needed by calls from physpkg.
 
     ! Optional state and tendency for Aerosol
-    type(aerosol_state), intent(inout), optional  :: aero_state_obj
-    type(aerosol_tend),  intent(inout), optional  :: aero_tend_obj
+    class(aerosol_state), intent(inout), optional  :: aero_state_obj
+    class(aerosol_tend),  intent(inout), optional  :: aero_tend_obj
 
 !---------------------------Local storage-------------------------------
     integer :: k,m                                 ! column,level,constituent indices

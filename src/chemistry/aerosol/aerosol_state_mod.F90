@@ -984,10 +984,9 @@ contains
   !------------------------------------------------------------------------------
   ! update internal aerosol state from aerosol tendency
   !------------------------------------------------------------------------------
-  subroutine update_state(self, aero_tend, dt, state)
+  subroutine update_state(self, aero_tend, dt)
     class(aerosol_state), intent(inout) :: self
     class(aerosol_tend), intent(in)     :: aero_tend
-    class(physics_state), intent(in)    :: state
     real(r8), intent(in)                :: dt
     ! Base class has no internal state to update
     ! Not deferred so that models which do not have any internal state do not need to implement this.
